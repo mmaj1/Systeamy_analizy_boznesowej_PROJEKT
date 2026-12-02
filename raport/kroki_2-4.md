@@ -191,6 +191,6 @@ Automatyczne tabele dat są wyłączone, bo model ma własny kalendarz.
 8. **Przygotowanie danych w Power Query** zamiast w Pythonie. Python posłużył tylko do niezależnej kontroli liczb z profilowania.
 9. **Outliery**: kolumna `czy_outlier` w Power Query. Mediany KPI pomijają ok. 2% wierszy, a rentowność całego zbioru zmienia się tylko z 5,83% na 5,85%.
 10. **Minimalna liczebność**: miara rentowności zwraca pustą wartość, gdy w komórce jest mniej niż 30 ofert.
-11. **D_Odleglosc**: nowy wymiar, potrzebny do weryfikacji H4 w obu tabelach faktów naraz.
+11. **D_Odleglosc**: nowy wymiar, potrzebny do weryfikacji H4 w obu tabelach faktów naraz..
 
 Pełny raport roboczy etapu 2: `raport/SAB_etap2_raport_roboczy.docx` / `.pdf`.
