@@ -27,7 +27,7 @@ table _Miary
 		lineageTag: 7f0223fd-2538-5de5-87a8-d3ab56cad145
 
 	measure 'Obciazenie placy' =
-			VAR czynsz = CALCULATE(MEDIAN(F_Najem[price]), F_Najem[segment_metraz] = "40-60", F_Najem[czy_outlier] = FALSE())
+			VAR czynsz = CALCULATE(MEDIAN(F_Najem[price]), REMOVEFILTERS(D_Segment), F_Najem[segment_metraz] = "40-60", F_Najem[czy_outlier] = FALSE())
 			VAR placa  = CALCULATE(AVERAGE(F_GUS_Rok[wynagrodzenie]), F_GUS_Rok[rok] = 2024)
 			RETURN DIVIDE(czynsz, placa)
 		formatString: 0.0%
@@ -59,8 +59,8 @@ table _Miary
 		lineageTag: dc216696-eda6-5315-a7ff-77ebd0458a30
 
 	measure 'Zmiana ceny m2 %' =
-			VAR p = CALCULATE([Mediana ceny m2], D_Kalendarz[Date] = DATE(2023,8,1))
-			VAR k = CALCULATE([Mediana ceny m2], D_Kalendarz[Date] = DATE(2024,6,1))
+			VAR p = CALCULATE([Mediana ceny m2], REMOVEFILTERS(D_Kalendarz), D_Kalendarz[Date] = DATE(2023,8,1))
+			VAR k = CALCULATE([Mediana ceny m2], REMOVEFILTERS(D_Kalendarz), D_Kalendarz[Date] = DATE(2024,6,1))
 			RETURN DIVIDE(k - p, p)
 		formatString: 0.0%
 		displayFolder: KPI
@@ -87,8 +87,8 @@ table _Miary
 		lineageTag: 67e45f81-a21f-5ef4-bd71-4646d2a9d78b
 
 	measure 'Zmiana czynszu m2 %' =
-			VAR p = CALCULATE([Mediana czynszu m2], D_Kalendarz[Date] = DATE(2023,11,1))
-			VAR k = CALCULATE([Mediana czynszu m2], D_Kalendarz[Date] = DATE(2024,6,1))
+			VAR p = CALCULATE([Mediana czynszu m2], REMOVEFILTERS(D_Kalendarz), D_Kalendarz[Date] = DATE(2023,11,1))
+			VAR k = CALCULATE([Mediana czynszu m2], REMOVEFILTERS(D_Kalendarz), D_Kalendarz[Date] = DATE(2024,6,1))
 			RETURN DIVIDE(k - p, p)
 		formatString: 0.0%
 		displayFolder: KPI
@@ -128,6 +128,78 @@ table _Miary
 		formatString: #,0.0
 		displayFolder: Rozklad czynszu
 		lineageTag: 2153f23e-70b7-573d-b4a5-4bc004797bee
+
+	measure 'Indeks ceny m2' =
+			-- mediana ceny m2 / mediana z 08.2023 * 100
+			VAR baza = CALCULATE([Mediana ceny m2], REMOVEFILTERS(D_Kalendarz), D_Kalendarz[Date] = DATE(2023,8,1))
+			RETURN DIVIDE([Mediana ceny m2], baza) * 100
+		formatString: 0.0
+		displayFolder: Dashboard
+		lineageTag: e09fd4be-35f1-55b4-b3ff-7b44e9067b10
+
+	measure 'Indeks czynszu m2' =
+			-- mediana czynszu m2 / mediana z 11.2023 * 100
+			VAR baza = CALCULATE([Mediana czynszu m2], REMOVEFILTERS(D_Kalendarz), D_Kalendarz[Date] = DATE(2023,11,1))
+			RETURN DIVIDE([Mediana czynszu m2], baza) * 100
+		formatString: 0.0
+		displayFolder: Dashboard
+		lineageTag: d71037f4-8309-54c8-b20c-2a28d1a1885f
+
+	measure 'Kolor rentownosci' = IF([Rentownosc brutto] >= 0.06, "#0CA30C", "#B9B8B2")
+		displayFolder: Dashboard
+		lineageTag: 511605b2-e3ed-555c-b9fb-38caf8aa2dae
+
+	measure 'Kolor ryzyka' = IF([Obciazenie placy] > 0.3, "#D03B3B", "#184F95")
+		displayFolder: Dashboard
+		lineageTag: f8828cdb-2ba5-5538-a0d9-b93a002070cf
+
+	measure 'Premia czynszu' =
+			-- mediana z cechą / mediana bez cechy - 1 (cecha z D_Cecha)
+			VAR c = SELECTEDVALUE(D_Cecha[cecha])
+			VAR tak = SWITCH(c,
+			    "stan premium (vs low)", CALCULATE([Mediana czynszu m2], F_Najem[condition] = "premium"),
+			    "winda", CALCULATE([Mediana czynszu m2], F_Najem[hasElevator] == TRUE()),
+			    "uczelnia < 1 km", CALCULATE([Mediana czynszu m2], NOT ISBLANK(F_Najem[collegeDistance]) && F_Najem[collegeDistance] < 1),
+			    "balkon", CALCULATE([Mediana czynszu m2], F_Najem[hasBalcony] == TRUE()),
+			    "miejsce parkingowe", CALCULATE([Mediana czynszu m2], F_Najem[hasParkingSpace] == TRUE()),
+			    "komórka lokatorska", CALCULATE([Mediana czynszu m2], F_Najem[hasStorageRoom] == TRUE()),
+			    "ochrona", CALCULATE([Mediana czynszu m2], F_Najem[hasSecurity] == TRUE()))
+			VAR nie = SWITCH(c,
+			    "stan premium (vs low)", CALCULATE([Mediana czynszu m2], F_Najem[condition] = "low"),
+			    "winda", CALCULATE([Mediana czynszu m2], F_Najem[hasElevator] == FALSE()),
+			    "uczelnia < 1 km", CALCULATE([Mediana czynszu m2], F_Najem[collegeDistance] >= 1),
+			    "balkon", CALCULATE([Mediana czynszu m2], F_Najem[hasBalcony] == FALSE()),
+			    "miejsce parkingowe", CALCULATE([Mediana czynszu m2], F_Najem[hasParkingSpace] == FALSE()),
+			    "komórka lokatorska", CALCULATE([Mediana czynszu m2], F_Najem[hasStorageRoom] == FALSE()),
+			    "ochrona", CALCULATE([Mediana czynszu m2], F_Najem[hasSecurity] == FALSE()))
+			RETURN IF(NOT ISBLANK(tak) && NOT ISBLANK(nie), tak / nie - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 77faad54-dbd5-54ed-b50b-0637ee1ea842
+
+	measure 'Premia ceny' =
+			-- mediana z cechą / mediana bez cechy - 1 (cecha z D_Cecha)
+			VAR c = SELECTEDVALUE(D_Cecha[cecha])
+			VAR tak = SWITCH(c,
+			    "stan premium (vs low)", CALCULATE([Mediana ceny m2], F_Sprzedaz[condition] = "premium"),
+			    "winda", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasElevator] == TRUE()),
+			    "uczelnia < 1 km", CALCULATE([Mediana ceny m2], NOT ISBLANK(F_Sprzedaz[collegeDistance]) && F_Sprzedaz[collegeDistance] < 1),
+			    "balkon", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasBalcony] == TRUE()),
+			    "miejsce parkingowe", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasParkingSpace] == TRUE()),
+			    "komórka lokatorska", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasStorageRoom] == TRUE()),
+			    "ochrona", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasSecurity] == TRUE()))
+			VAR nie = SWITCH(c,
+			    "stan premium (vs low)", CALCULATE([Mediana ceny m2], F_Sprzedaz[condition] = "low"),
+			    "winda", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasElevator] == FALSE()),
+			    "uczelnia < 1 km", CALCULATE([Mediana ceny m2], F_Sprzedaz[collegeDistance] >= 1),
+			    "balkon", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasBalcony] == FALSE()),
+			    "miejsce parkingowe", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasParkingSpace] == FALSE()),
+			    "komórka lokatorska", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasStorageRoom] == FALSE()),
+			    "ochrona", CALCULATE([Mediana ceny m2], F_Sprzedaz[hasSecurity] == FALSE()))
+			RETURN IF(NOT ISBLANK(tak) && NOT ISBLANK(nie), tak / nie - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 930e4de8-3602-53d5-ac58-e2f67ff5185a
 
 	measure 'Wynagrodzenie 2024' = CALCULATE(AVERAGE(F_GUS_Rok[wynagrodzenie]), F_GUS_Rok[rok] = 2024)
 		formatString: #,0

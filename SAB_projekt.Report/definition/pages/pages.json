@@ -1,9 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
+    "dash_strategiczny",
+    "dash_analityczny",
     "eda_rozklady",
-    "eda_rentownosc",
-    "3305800d271a9ddd1ce4"
+    "eda_rentownosc"
   ],
-  "activePageName": "eda_rozklady"
+  "activePageName": "dash_strategiczny"
 }

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d2_tabela",
+  "position": {
+    "x": 970,
+    "y": 665,
+    "z": 11,
+    "width": 930,
+    "height": 405,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Miasto"
+                    }
+                  },
+                  "Property": "miasto"
+                }
+              },
+              "queryRef": "D_Miasto.miasto",
+              "nativeQueryRef": "miasto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Rentownosc brutto"
+                }
+              },
+              "queryRef": "_Miary.Rentownosc brutto",
+              "nativeQueryRef": "Rentownosc brutto",
+              "displayName": "Rentowność"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Mediana ceny m2"
+                }
+              },
+              "queryRef": "_Miary.Mediana ceny m2",
+              "nativeQueryRef": "Mediana ceny m2",
+              "displayName": "Cena m²"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Mediana czynszu m2"
+                }
+              },
+              "queryRef": "_Miary.Mediana czynszu m2",
+              "nativeQueryRef": "Mediana czynszu m2",
+              "displayName": "Czynsz m²"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Obciazenie placy"
+                }
+              },
+              "queryRef": "_Miary.Obciazenie placy",
+              "nativeQueryRef": "Obciazenie placy",
+              "displayName": "Obciążenie płacy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Saldo migracji na 1000"
+                }
+              },
+              "queryRef": "_Miary.Saldo migracji na 1000",
+              "nativeQueryRef": "Saldo migracji na 1000",
+              "displayName": "Saldo migr./1000"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Nowa podaz na 1000"
+                }
+              },
+              "queryRef": "_Miary.Nowa podaz na 1000",
+              "nativeQueryRef": "Nowa podaz na 1000",
+              "displayName": "Podaż/1000"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Liczba ofert najmu"
+                }
+              },
+              "queryRef": "_Miary.Liczba ofert najmu",
+              "nativeQueryRef": "Liczba ofert najmu",
+              "displayName": "Oferty najmu"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Miary"
+                  }
+                },
+                "Property": "Rentownosc brutto"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'P1 · P2 · Szczegóły miast'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

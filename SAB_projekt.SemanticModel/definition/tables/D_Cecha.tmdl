@@ -1,0 +1,42 @@
+table D_Cecha
+	lineageTag: 69fe5599-f67a-5953-853d-3e5d60f6db98
+
+	column cecha
+		dataType: string
+		lineageTag: 107c32d3-12b7-5875-9e61-0f144609b313
+		summarizeBy: none
+		sourceColumn: cecha
+		sortByColumn: kolejnosc
+
+		annotation SummarizationSetBy = Automatic
+
+	column kolejnosc
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6a3eb688-5056-5cb8-a886-7919293755d1
+		summarizeBy: none
+		sourceColumn: kolejnosc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Cecha = m
+		mode: import
+		source =
+				let
+				    // rozłączna tabela cech do wykresu "wpływ cech na czynsz vs cenę"
+				    Zrodlo = #table(
+				        type table [cecha = text, kolejnosc = Int64.Type],
+				        {
+				            {"stan premium (vs low)", 1},
+				            {"winda", 2},
+				            {"uczelnia < 1 km", 3},
+				            {"balkon", 4},
+				            {"miejsce parkingowe", 5},
+				            {"komórka lokatorska", 6},
+				            {"ochrona", 7}
+				        })
+				in
+				    Zrodlo
+
+	annotation PBI_ResultType = Table
