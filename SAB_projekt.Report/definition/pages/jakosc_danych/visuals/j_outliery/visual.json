@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "j_outliery",
+  "position": {
+    "x": 970,
+    "y": 650,
+    "z": 8,
+    "width": 930,
+    "height": 420,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Miasto"
+                    }
+                  },
+                  "Property": "miasto"
+                }
+              },
+              "queryRef": "D_Miasto.miasto",
+              "nativeQueryRef": "miasto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Liczba wierszy sprzedazy"
+                }
+              },
+              "queryRef": "_Miary.Liczba wierszy sprzedazy",
+              "nativeQueryRef": "Liczba wierszy sprzedazy",
+              "displayName": "Wiersze sprzedaży"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Duplikaty sprzedazy"
+                }
+              },
+              "queryRef": "_Miary.Duplikaty sprzedazy",
+              "nativeQueryRef": "Duplikaty sprzedazy",
+              "displayName": "Duplikaty sprz."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Liczba outlierow sprzedazy"
+                }
+              },
+              "queryRef": "_Miary.Liczba outlierow sprzedazy",
+              "nativeQueryRef": "Liczba outlierow sprzedazy",
+              "displayName": "Outliery sprz."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Liczba wierszy najmu"
+                }
+              },
+              "queryRef": "_Miary.Liczba wierszy najmu",
+              "nativeQueryRef": "Liczba wierszy najmu",
+              "displayName": "Wiersze najmu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Duplikaty najmu"
+                }
+              },
+              "queryRef": "_Miary.Duplikaty najmu",
+              "nativeQueryRef": "Duplikaty najmu",
+              "displayName": "Duplikaty najmu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Liczba outlierow najmu"
+                }
+              },
+              "queryRef": "_Miary.Liczba outlierow najmu",
+              "nativeQueryRef": "Liczba outlierow najmu",
+              "displayName": "Outliery najmu"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Miary"
+                  }
+                },
+                "Property": "Liczba wierszy sprzedazy"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Duplikaty i outliery wg miast'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

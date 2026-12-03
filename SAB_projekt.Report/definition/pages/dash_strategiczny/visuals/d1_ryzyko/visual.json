@@ -3,10 +3,10 @@
   "name": "d1_ryzyko",
   "position": {
     "x": 970,
-    "y": 700,
+    "y": 760,
     "z": 12,
     "width": 930,
-    "height": 370,
+    "height": 310,
     "tabOrder": 12
   },
   "visual": {

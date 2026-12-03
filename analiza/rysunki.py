@@ -181,3 +181,37 @@ ax.text(70, 2, "Schemat gwiazdy: 4 wymiary, 3 tabele faktów, 9 relacji 1:* (fil
 fig.savefig(os.path.join(WYK, "17_schemat_modelu.png"), dpi=150, bbox_inches="tight")
 plt.close(fig)
 print("OK")
+
+# ------------------------------------------------------------------ mapa projektu (przepływ danych)
+fig, ax = plt.subplots(figsize=(14, 4.6))
+ax.set_xlim(0, 140)
+ax.set_ylim(0, 46)
+ax.axis("off")
+
+
+def blok(x, y, w, h, tytul, opis, fc="white", ec=LINIA, kol=INK):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1", fc=fc, ec=ec, lw=1.4))
+    ax.text(x + w / 2, y + h - 3, tytul, ha="center", va="top", fontsize=11, fontweight="bold", color=kol)
+    ax.text(x + w / 2, y + h - 8, opis, ha="center", va="top", fontsize=8.5, color=INK2 if kol == INK else "white", linespacing=1.4)
+
+
+def strzalka(x1, y1, x2, y2):
+    ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.8))
+
+
+blok(1, 26, 24, 18, "Źródło A: Kaggle", "19 plików CSV\nsprzedaż 08.2023–06.2024\nnajem 11.2023–06.2024")
+blok(1, 2, 24, 18, "Źródło B: GUS BDL", "5 eksportów CSV\nwynagrodzenia, ludność,\nbezrobocie, migracje, podaż")
+blok(31, 14, 26, 18, "Mapowanie miast", "tabela 15 miast\ncity ↔ kod_gus\n(klucz łączenia)")
+blok(63, 14, 24, 18, "Power Query", "sklejenie plików, typy,\nduplikaty, outliery,\nkolumny pochodne")
+blok(93, 14, 22, 18, "Model danych", "schemat gwiazdy: 4 wymiary,\n3 fakty, 9 relacji,\n39 miar DAX")
+blok(121, 14, 18, 18, "Dashboard", "Power BI\n9 stron\nP1–P3", fc=NAVY, ec=NAVY, kol="white")
+strzalka(25, 35, 75, 32.3)
+strzalka(25, 11, 31, 19)
+strzalka(57, 23, 63, 23)
+strzalka(87, 23, 93, 23)
+strzalka(115, 23, 121, 23)
+ax.text(75, 7, "kontrola: Python (analiza/eda.py) liczy te same KPI niezależnie", ha="center", fontsize=8.5, color=INK2, style="italic")
+strzalka(75, 9, 75, 14)
+fig.savefig(os.path.join(WYK, "18_mapa_projektu.png"), dpi=150, bbox_inches="tight")
+plt.close(fig)
+print("mapa OK")

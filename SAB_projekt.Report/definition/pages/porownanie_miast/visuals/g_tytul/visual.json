@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "g_tytul",
+  "position": {
+    "x": 20,
+    "y": 8,
+    "z": 0,
+    "width": 1880,
+    "height": 66,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Porównanie miast: popyt, podaż, dochody (GUS BDL 2024)",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#184f95"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Dane roczne GUS dla miast na prawach powiatu. Ceny i czynsze ofertowe, nie transakcyjne · sprzedaż 08.2023–06.2024, najem 11.2023–06.2024 · źródła: Kaggle (Apartment Prices in Poland), GUS BDL",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#52514e"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

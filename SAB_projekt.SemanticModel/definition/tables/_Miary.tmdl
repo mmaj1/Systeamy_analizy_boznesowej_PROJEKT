@@ -201,6 +201,87 @@ table _Miary
 		displayFolder: Dashboard
 		lineageTag: 930e4de8-3602-53d5-ac58-e2f67ff5185a
 
+	measure 'Braki sprzedaz %' =
+			-- odsetek pustych pól w kolumnie wybranej z D_Kolumna
+			VAR k = SELECTEDVALUE(D_Kolumna[kolumna])
+			VAR n = SWITCH(k,
+			    "condition", COUNTROWS(FILTER(F_Sprzedaz, LEN(F_Sprzedaz[condition]) = 0)),
+			    "buildingMaterial", COUNTROWS(FILTER(F_Sprzedaz, LEN(F_Sprzedaz[buildingMaterial]) = 0)),
+			    "type", COUNTROWS(FILTER(F_Sprzedaz, LEN(F_Sprzedaz[type]) = 0)),
+			    "floor", COUNTROWS(FILTER(F_Sprzedaz, ISBLANK(F_Sprzedaz[floor]))),
+			    "buildYear", COUNTROWS(FILTER(F_Sprzedaz, ISBLANK(F_Sprzedaz[buildYear]))),
+			    "hasElevator", COUNTROWS(FILTER(F_Sprzedaz, ISBLANK(F_Sprzedaz[hasElevator]))),
+			    "collegeDistance", COUNTROWS(FILTER(F_Sprzedaz, ISBLANK(F_Sprzedaz[collegeDistance]))),
+			    "floorCount", COUNTROWS(FILTER(F_Sprzedaz, ISBLANK(F_Sprzedaz[floorCount]))))
+			RETURN IF(NOT ISBLANK(k), DIVIDE(n + 0, COUNTROWS(F_Sprzedaz)))
+		formatString: 0.0%
+		displayFolder: Jakosc danych
+		lineageTag: 1ae51187-a021-5d39-a050-67baf460ca7a
+
+	measure 'Braki najem %' =
+			-- odsetek pustych pól w kolumnie wybranej z D_Kolumna
+			VAR k = SELECTEDVALUE(D_Kolumna[kolumna])
+			VAR n = SWITCH(k,
+			    "condition", COUNTROWS(FILTER(F_Najem, LEN(F_Najem[condition]) = 0)),
+			    "buildingMaterial", COUNTROWS(FILTER(F_Najem, LEN(F_Najem[buildingMaterial]) = 0)),
+			    "type", COUNTROWS(FILTER(F_Najem, LEN(F_Najem[type]) = 0)),
+			    "floor", COUNTROWS(FILTER(F_Najem, ISBLANK(F_Najem[floor]))),
+			    "buildYear", COUNTROWS(FILTER(F_Najem, ISBLANK(F_Najem[buildYear]))),
+			    "hasElevator", COUNTROWS(FILTER(F_Najem, ISBLANK(F_Najem[hasElevator]))),
+			    "collegeDistance", COUNTROWS(FILTER(F_Najem, ISBLANK(F_Najem[collegeDistance]))),
+			    "floorCount", COUNTROWS(FILTER(F_Najem, ISBLANK(F_Najem[floorCount]))))
+			RETURN IF(NOT ISBLANK(k), DIVIDE(n + 0, COUNTROWS(F_Najem)))
+		formatString: 0.0%
+		displayFolder: Jakosc danych
+		lineageTag: 20fc2c61-5983-5ccc-a2d7-9ede8b2fe4dd
+
+	measure 'Duplikaty sprzedazy' = [Liczba wierszy sprzedazy] - [Liczba ofert sprzedazy]
+		formatString: #,0
+		displayFolder: Jakosc danych
+		lineageTag: c727e0e1-2bbc-5ba9-b880-d29e950cf9f7
+
+	measure 'Duplikaty najmu' = [Liczba wierszy najmu] - [Liczba ofert najmu]
+		formatString: #,0
+		displayFolder: Jakosc danych
+		lineageTag: c32683be-f83f-53c4-acfb-9bf1c1dffb75
+
+	measure 'Udzial outlierow sprzedazy %' = DIVIDE([Liczba outlierow sprzedazy], [Liczba wierszy sprzedazy])
+		formatString: 0.0%
+		displayFolder: Jakosc danych
+		lineageTag: 00a092a1-50ef-5b39-b6ca-02b84f78117a
+
+	measure 'Udzial outlierow najmu %' = DIVIDE([Liczba outlierow najmu], [Liczba wierszy najmu])
+		formatString: 0.0%
+		displayFolder: Jakosc danych
+		lineageTag: 66ca395a-cd56-57a9-aaa6-2bad8e90c2a8
+
+	measure 'Rentownosc nowe budynki' =
+			-- H5: tylko budynki od 2020 r. (w obu tabelach faktów)
+			CALCULATE([Rentownosc brutto], F_Najem[nowy_budynek] == TRUE(), F_Sprzedaz[nowy_budynek] == TRUE())
+		formatString: 0.00%
+		displayFolder: Hipotezy
+		lineageTag: be4a8027-5fa8-5847-9eba-9450aef252d5
+
+	measure 'Rentownosc starsze budynki' = CALCULATE([Rentownosc brutto], F_Najem[nowy_budynek] == FALSE(), F_Sprzedaz[nowy_budynek] == FALSE())
+		formatString: 0.00%
+		displayFolder: Hipotezy
+		lineageTag: 14012f1a-76e0-5096-8cd6-c608b2f24a79
+
+	measure 'Rentownosc do 40 m2' = CALCULATE([Rentownosc brutto], D_Segment[segment] = "<40")
+		formatString: 0.00%
+		displayFolder: Hipotezy
+		lineageTag: 9279625e-b486-5a86-aba9-6717b4723ef5
+
+	measure 'Rentownosc powyzej 80 m2' = CALCULATE([Rentownosc brutto], D_Segment[segment] = ">80")
+		formatString: 0.00%
+		displayFolder: Hipotezy
+		lineageTag: c32c88b1-478b-5885-8186-81d5e31dcb8a
+
+	measure 'Ludnosc 2024' = CALCULATE(SUM(F_GUS_Rok[ludnosc]), F_GUS_Rok[rok] = 2024)
+		formatString: #,0
+		displayFolder: GUS
+		lineageTag: 071b96fc-ff13-5cda-a329-b44f5de4b0c0
+
 	measure 'Wynagrodzenie 2024' = CALCULATE(AVERAGE(F_GUS_Rok[wynagrodzenie]), F_GUS_Rok[rok] = 2024)
 		formatString: #,0
 		displayFolder: GUS

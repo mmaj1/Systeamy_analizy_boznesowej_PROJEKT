@@ -1,0 +1,264 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a_tabela",
+  "position": {
+    "x": 20,
+    "y": 160,
+    "z": 7,
+    "width": 1880,
+    "height": 910,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "F_Najem.id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Miasto"
+                    }
+                  },
+                  "Property": "miasto"
+                }
+              },
+              "queryRef": "D_Miasto.miasto",
+              "nativeQueryRef": "miasto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Kalendarz"
+                    }
+                  },
+                  "Property": "Miesiac"
+                }
+              },
+              "queryRef": "D_Kalendarz.Miesiac",
+              "nativeQueryRef": "Miesiac"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "price"
+                }
+              },
+              "queryRef": "F_Najem.price",
+              "nativeQueryRef": "price",
+              "displayName": "Czynsz, zł"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "squareMeters"
+                }
+              },
+              "queryRef": "F_Najem.squareMeters",
+              "nativeQueryRef": "squareMeters",
+              "displayName": "Metraż, m²"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "cena_m2"
+                }
+              },
+              "queryRef": "F_Najem.cena_m2",
+              "nativeQueryRef": "cena_m2",
+              "displayName": "Czynsz za m², zł"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "rooms"
+                }
+              },
+              "queryRef": "F_Najem.rooms",
+              "nativeQueryRef": "rooms"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "buildYear"
+                }
+              },
+              "queryRef": "F_Najem.buildYear",
+              "nativeQueryRef": "buildYear"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "centreDistance"
+                }
+              },
+              "queryRef": "F_Najem.centreDistance",
+              "nativeQueryRef": "centreDistance",
+              "displayName": "Od centrum, km"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "condition"
+                }
+              },
+              "queryRef": "F_Najem.condition",
+              "nativeQueryRef": "condition"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "hasBalcony"
+                }
+              },
+              "queryRef": "F_Najem.hasBalcony",
+              "nativeQueryRef": "hasBalcony"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "hasElevator"
+                }
+              },
+              "queryRef": "F_Najem.hasElevator",
+              "nativeQueryRef": "hasElevator"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "czy_outlier"
+                }
+              },
+              "queryRef": "F_Najem.czy_outlier",
+              "nativeQueryRef": "czy_outlier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_Najem"
+                    }
+                  },
+                  "Property": "ostatnia_oferta"
+                }
+              },
+              "queryRef": "F_Najem.ostatnia_oferta",
+              "nativeQueryRef": "ostatnia_oferta"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "F_Najem"
+                  }
+                },
+                "Property": "cena_m2"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Oferty najmu'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

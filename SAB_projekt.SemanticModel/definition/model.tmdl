@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["SciezkaDanych", "D_Miasto", "D_Kalendarz", "D_Segment", "D_Odleglosc", "D_Cecha", "F_Sprzedaz", "F_Najem", "GUS_Surowe", "F_GUS_Rok", "_Miary"]
+annotation PBI_QueryOrder = ["SciezkaDanych", "D_Miasto", "D_Kalendarz", "D_Segment", "D_Odleglosc", "D_Cecha", "D_Kolumna", "F_Sprzedaz", "F_Najem", "GUS_Surowe", "F_GUS_Rok", "_Miary"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -17,6 +17,7 @@ ref table D_Kalendarz
 ref table D_Segment
 ref table D_Odleglosc
 ref table D_Cecha
+ref table D_Kolumna
 ref table F_Sprzedaz
 ref table F_Najem
 ref table F_GUS_Rok

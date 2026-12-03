@@ -3,6 +3,11 @@
   "pageOrder": [
     "dash_strategiczny",
     "dash_analityczny",
+    "trendy",
+    "porownanie_miast",
+    "hipotezy",
+    "jakosc_danych",
+    "widok_analityka",
     "eda_rozklady",
     "eda_rentownosc"
   ],

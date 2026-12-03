@@ -1,0 +1,37 @@
+table D_Kolumna
+	lineageTag: a53c140b-13aa-59a6-bf03-a6f674cd1bea
+
+	column kolumna
+		dataType: string
+		lineageTag: a7511774-b37b-56ed-ae58-32572d60c3c2
+		summarizeBy: none
+		sourceColumn: kolumna
+		sortByColumn: kolejnosc
+
+		annotation SummarizationSetBy = Automatic
+
+	column kolejnosc
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1beed5b5-8965-5ef3-9274-0396f203919b
+		summarizeBy: none
+		sourceColumn: kolejnosc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Kolumna = m
+		mode: import
+		source =
+				let
+				    // rozłączna tabela kolumn do wykresu braków danych (strona Jakość danych)
+				    Zrodlo = #table(
+				        type table [kolumna = text, kolejnosc = Int64.Type],
+				        {
+				            {"condition", 1}, {"buildingMaterial", 2}, {"type", 3}, {"floor", 4},
+				            {"buildYear", 5}, {"hasElevator", 6}, {"collegeDistance", 7}, {"floorCount", 8}
+				        })
+				in
+				    Zrodlo
+
+	annotation PBI_ResultType = Table
